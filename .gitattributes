@@ -1,0 +1,6 @@
+# Review the editable playbook templates and lesson data by default on GitHub.
+/AI-Tester-Blueprint-3x.html linguist-generated=true
+/AI-Tester-Blueprint-3x.pdf linguist-generated=true
+/chapter_11_Python_Learning/playbook/*.html linguist-generated=true
+/chapter_11_Python_Learning/playbook/*.pdf linguist-generated=true
+/chapter_11_Python_Learning/playbook/*.zip linguist-generated=true

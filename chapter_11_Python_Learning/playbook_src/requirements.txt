@@ -1,0 +1,6 @@
+pytest==9.2.0
+python-dotenv==1.2.4
+requests==2.34.2
+pandas==3.1.2
+playwright==1.62.0
+pypdf==7.4.0

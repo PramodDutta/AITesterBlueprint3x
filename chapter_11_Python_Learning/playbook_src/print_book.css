@@ -1,0 +1,87 @@
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+:root {
+  --ink: #202237; --text: #41465e; --purple: #643bc9; --green: #10674b;
+  --rule: #ddddea; --mono: "JetBrains Mono", monospace;
+  font: 15px/1.43 "DM Sans", sans-serif;
+  color: var(--ink);
+  print-color-adjust: exact;
+}
+body, p, h1, h2, h3, pre, figure { margin: 0 }
+article {
+  width: 210mm; height: 296.8mm; padding: 10mm 13mm 9mm;
+  display: flex; flex-direction: column; break-after: page; background: white;
+}
+article:last-child { break-after: auto }
+header, footer, .row, .bar { display: flex; align-items: center; justify-content: space-between }
+header {
+  border-bottom: 1px solid var(--rule); padding-bottom: 11px;
+  font-size: 14px; font-weight: 700;
+}
+header b { display:flex; align-items:center; gap:10px; font-size:16px; letter-spacing:-.4px }
+header svg { width:28px; height:28px }
+header span, footer { color: #575d73 }
+footer { border-top: 1px solid var(--rule); padding-top: 12px; font-size: 13px; }
+footer b, .toc strong { color: var(--purple); font-weight: 700 }
+main { flex: 1; min-height: 0; margin: 19px 0 15px }
+.inner { --space: 16px; display: grid; gap: var(--space); grid-template-columns: minmax(0,1fr) }
+p { color: var(--text); margin-top: .38em }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -.036em; line-height: 1.13 }
+h1 { font-size: 2.4em; margin-top: .15em }
+h2 { font-size: 1.44em }
+h3 { font-size: 1.13em }
+h1 em { color: var(--purple); font-style: normal }
+.label, .bar, .overline { color: var(--purple); font-size: .8em; font-weight: 800; text-transform: uppercase; letter-spacing: .115em }
+.lead { font-size: 1.12em }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; margin-top: 10px }
+.card { padding: 12px 14px; background: #edf6ff; border-radius: 14px }
+.card:nth-child(2) { background: #fff7da }
+.card:nth-child(3) { background: #ebf9f3 }
+.card h3 { margin-top: 4px }
+.card p { font-size: .94em }
+.card svg { display: block; width: 35px; height:35px }
+code { font: 500 .85em/1.38 var(--mono); letter-spacing: -.025em; }
+.card code { display: block; margin-top: .5em; font-size: .8em; overflow-wrap: anywhere }
+pre {
+  font: 500 .94em/1.38 var(--mono); color: #271f4b; white-space: pre-wrap;
+  background: #fbfaff; border: 1px solid #ded9f4; border-left: 3px solid #8f74df;
+  border-radius: 0 10px 10px 0; padding: .7em 1em; margin-top: .48em; overflow-wrap: anywhere;
+}
+.pitfall { padding: .8em 1em; background: #fff7db; border-radius: 10px; margin:0 }
+.pitfall b { color: #795408; margin-right: .5em }
+.quiz { display:grid; grid-template-columns: 1fr 1fr; gap: 1.5em; padding-top: 12px; border-top: 1px solid var(--rule) }
+.quiz h3 { color: var(--purple) }
+.quiz p { font-size: .96em }
+.quiz .answer { color: var(--green) }
+figure { padding: 0 7px; background:#fcfbff; border:1px solid #e4e1f3; border-radius: 16px }
+.map { width:100%; display:block }
+.ring { display: none }
+.wire { color: var(--ink) }
+.pen { font-family: "Patrick Hand", sans-serif }
+.script { font-family: "Caveat", cursive; font-weight: 700 }
+.trace { display: grid; gap: .43em }
+.step-line { display: flex; align-items: baseline; gap: .65em; color:var(--text) }
+.step-line span { color: var(--purple); font: 700 .94em var(--mono) }
+.step-line b { color: var(--ink); padding-right: .32em; }
+.bar code { font-size: 1em; text-transform: none; letter-spacing:0; font-weight:600; color:#34314d }
+.output pre { background:#edf9f4; border-color:#c2e6d7; border-left-color:#49ab83; color:#14593e }
+.output .bar { color: var(--green) }
+.source { font-size: .87em; margin: 0; color: #60647e }
+.cover { position: relative; margin: 4px 0 }
+.cover .plane { position: absolute; width: 174px; top: -2px; right: 8px }
+.cover h1 { font-size: 3.42em; letter-spacing: -.055em; margin: 6px 0 }
+.cover p { max-width: 83% }
+.toc { display:grid; gap:0 }
+.toc .row { font-size:1.02em; padding: 4px 2px; border-bottom:1px solid #e6e6ee }
+.toc b, .toc strong { font: 600 .9em var(--mono); min-width: 2em }
+.toc b { color: #6650ab }
+.toc span { flex:1; font-weight:600; }
+.toc small { color:#646981; margin:0 1.25em; font-size:.86em }
+.toc strong { text-align:right }
+.start { border-radius: 14px; background: #f1edff; padding: 1em 1.2em }
+.start h3 { margin-bottom: .3em; color:var(--purple) }
+.start p { margin-top: .2em }
+.start code { color:#49258c }
+.file-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.file-grid .full { grid-column:1/-1 }
+.file-grid pre { font-size:.9em }
