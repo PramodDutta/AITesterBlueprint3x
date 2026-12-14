@@ -1,0 +1,3 @@
+Reviews: 2
+Add item. Check count = 1
+Failed - class-report.html

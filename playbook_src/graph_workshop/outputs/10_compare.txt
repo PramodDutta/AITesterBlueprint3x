@@ -1,0 +1,5 @@
+{'quarantine': ['login']}
+Changed: ['login']
+Failed twice: ['cart', 'pay']
+Approved: True
+Note: Check whether login finished before the assertion.

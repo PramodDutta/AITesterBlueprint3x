@@ -1,0 +1,49 @@
+/* Dimensions are shared by the browser print dialog and the workbook exporter. */
+body.sizing #printed{display:block!important;position:absolute;left:-2000px;top:0}
+.sheet{background:white;position:relative;box-sizing:border-box;width:210mm;height:296.8mm;padding:10mm 14mm;break-after:page;line-height:1.4;color:#202237;overflow-wrap:anywhere}
+.sheet:last-child{break-after:auto}
+.page-head,.page-foot,.page-head>div,.p-link,.p-list>div{display:flex;align-items:center}
+.page-head,.page-foot{justify-content:space-between;color:#54597b;font-size:12.8px;font-weight:660;gap:10px}
+.page-head{height:11mm;border-bottom:1px solid #d4d7eb;padding-bottom:9px}
+.page-head div{gap:9px;color:#23243e;font-size:15px;letter-spacing:-.3px}
+.page-head svg{width:29px;height:28px}
+.page-foot{height:9mm;border-top:1px solid #d4d7eb;padding-top:8px;font-size:12px}
+.page-foot b{color:#5737b1;font-family:var(--mono)}
+.page-room{height:247mm;margin:5mm 0 4mm}
+.page-text{--air:1;display:flow-root}
+.sheet h1{font-weight:815;font-size:2.22em;letter-spacing:-.045em;margin:0 0 .4em;line-height:1.12;max-width:none}
+.sheet h2{font-size:1.29em;letter-spacing:-.035em;line-height:1.23;margin:calc(1em * var(--air)) 0 .3em}
+.sheet h2 span,.sheet .p-list span{color:#6740ce;font:650 .9em/1.25 var(--mono)}
+.sheet p,.sheet dd,.sheet .p-note,.sheet .p-check{font-size:1em;line-height:1.43;white-space:pre-line}
+.sheet .p-lead{font-size:1.09em}
+.sheet .flow{padding:calc(1.2em * var(--air)) 7%;display:flex;flex-direction:row;gap:1%;align-items:center}
+.sheet .node{font-size:1.5em;width:auto;aspect-ratio:1.72;min-height:0;gap:5px;flex-direction:column}
+.sheet .node .mark{width:26%;height:39%}
+.sheet .arrow{height:auto;transform:none;width:7%}
+.sheet .terms{margin-top:calc(.95em * var(--air));grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em}
+.sheet .terms>div{padding:.7em .9em;font-size:.94em}
+.sheet .p-list>div{align-items:baseline;gap:1em;padding:calc(.45em * var(--air)) 0}
+.sheet .p-list>div+div{border-top:1px solid #e5e6f2}
+.sheet .p-list span{min-width:1.6em}
+.sheet pre{font:480 .84em/1.38 var(--mono);white-space:pre-wrap;padding:.72em 1em;border-radius:7px;color:#22233c;background:#f2f2f9;margin-top:calc(.66em * var(--air));border-left:3px solid #906ce4}
+.sheet .p-check,.sheet .p-note{padding:calc(.72em * var(--air)) .95em;margin-top:calc(.78em * var(--air));border-radius:9px;color:#234f41;background:#edf8f3}
+.sheet .p-note{color:#443077;background:#f4f1fe}
+.sheet .p-quiz{padding:.9em 1.15em;background:#fffaed;border-radius:9px;margin:calc(1.1em * var(--air)) 0 0}
+.sheet .p-quiz h2{margin-top:0}.sheet .p-quiz p+p{margin-top:.26em}
+.sheet .p-files,.sheet .p-extra{margin-top:.58em;font-size:.9em;line-height:1.65}
+.sheet a{color:#4c369f}.sheet a svg{display:none}
+.sheet.cover h1{margin-top:.35em;color:#5233ad;font-size:3.2em}
+.sheet.cover .p-lead{font-size:1.2em}
+.sheet.cover .flow{padding:2.1em 4%;margin:1.5em 0;border:1px solid #d9d7ec;border-radius:12px}
+.sheet.cover .p-note{margin-top:1.25em}
+.p-contents{margin:1.25em 0}
+.p-link{font-size:.94em;gap:9px;border-bottom:1px solid #e6e6ed;padding:.5em 0}
+.p-link b:first-child,.p-link b:last-child{color:#5b37be;font:650 .97em var(--mono)}
+.p-link b:nth-child(2){width:13em}
+.p-link span{flex:1;color:#55596f}
+@page{size:A4;margin:0}
+@media print{
+  body{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  header,aside,main,dialog,#shade,.skip{display:none!important}
+  #printed{display:block!important}
+}

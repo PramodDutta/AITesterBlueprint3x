@@ -7,6 +7,16 @@ Each chapter pairs concept material with a hands-on project, a prompt template, 
 - **Website:** [The Testing Academy](https://thetestingacademy.com/)
 - **LinkedIn:** [linkedin.com/in/pramoddutta](https://www.linkedin.com/in/pramoddutta/)
 
+## Interactive course book
+
+[Download the complete AI Tester Blueprint 3.x tutorial](AI-Tester-Blueprint-3x.html). On GitHub, choose **Download raw file** and open the saved HTML in a browser. The file covers all 18 chapters and the Job Tracker AI project, including the full Python and LangGraph workshops.
+
+Trace a hand-drawn diagram, predict the result of each lab step, then compare your evidence with the worked example. Each lesson includes troubleshooting, a quiz, an independent challenge and a teaching prompt. Start with the 45-minute class plan on the home page. Finish by deciding whether to release a product using the final project’s test evidence.
+
+[80-page teaching guide](AI-Tester-Blueprint-3x.pdf) · [19 worksheets, examples and answer keys](Blueprint-labs.zip) · [Python playbook and handouts](chapter_11_Python_Learning/playbook/) · [Python workbook PDF](chapter_11_Python_Learning/playbook/Python-for-Testers.pdf) · [Python lab ZIP](chapter_11_Python_Learning/playbook/Python-11-Code.zip) · [LangGraph workshop](playbook_src/graph_workshop/workshop.html)
+
+Lessons, diagrams, quizzes and downloads work offline. The optional Python browser runner loads Pyodide on demand. For local practice, extract the code ZIPs and follow their setup instructions. Links open the full projects on GitHub.
+
 ### Live
 
 | | |
@@ -439,7 +449,9 @@ mindmap
 │       ├── pyproject.toml         Pinned fastmcp==3.4.4
 │       └── README.md              Install / run / Inspector / Claude Desktop
 │
-├── chapter_11_Python_Learning/    Python fundamentals for testers (185 Python files)
+├── chapter_11_Python_Learning/    Python fundamentals for testers (185 original Python files)
+│   ├── playbook/                      Student HTML, PDFs and code ZIP
+│   ├── playbook_src/                  Editable lessons, diagrams and build checks
 │   ├── ex_01_Python_Basics/
 │   │   ├── Lab001_Hello.py            print() with many arguments
 │   │   ├── Lab002_Comment.py          Single-line comments
@@ -1488,15 +1500,15 @@ claude mcp add vwo-testcases -- uv run --directory "$(pwd)" python server.py
 
 ## Chapter 11 — Python for Testers
 
-`chapter_11_Python_Learning/` is the ground floor. Its 173 Python source files take a manual tester from `print("Hello")` to decorators, collections, object-oriented programming, exception handling, modules, and packages without a framework in the way.
+Start with [the interactive Python book](chapter_11_Python_Learning/playbook/index.html) or choose an [individual lesson and PDF](chapter_11_Python_Learning/playbook/). The 21 exercise folders contain 185 original Python scripts. The book adds 60 runnable classroom examples, from printing a first result to testing an assertion with pytest.
 
-**Concept:** Nineteen focused exercise folders build the language one idea at a time. The path starts with output, variables, types, operators, conditions, loops, and functions; then moves through scope, decorators, conversion, lambdas, and Python's core collections. The final folders cover sets and `frozenset`, functional transformations with `map()` / `filter()`, dictionaries for realistic nested test data, OOP, polymorphism, abstraction, static and class methods, exceptions, modules, and packages. Each file stays small enough to run, inspect, change, and re-run in a few minutes.
+Use **Step** to trace a diagram, then predict the output and choose **Edit & run**. For a lesson on debugging, compare the passing classroom tests with the original `test_181.py`. Its subtraction check expects 2 even though `1 - 1` gives 0.
 
 **Why:** Most "learn Python" material teaches a language. A tester needs a *runnable mental model* fast — why `"PRAMOD" + 10` throws, why `age` and `Age` are two variables, why `input()` always hands back a string. Each lab is small enough to run, break, and re-run in under a minute.
 
 **Q&A — how to work through it:**
-- **Q: In what order do I run these?** A: Follow the exercise folders from `ex_01` to `ex_19`, and the numbered examples from `001` through `170`. Some numbers are absent or reused in separate OOP topic folders, so follow the folder order first and filenames second. The package exercise also uses supporting files without numeric prefixes.
-- **Q: Do I need a virtualenv or any install?** A: Almost every lab is stdlib-only. `04_Encapsulation/132_Ecap_NICE.py` uses `python-dotenv`, while `09_Exceptions/164.py` uses `requests`; install both with `python3 -m pip install python-dotenv requests`. Provide `USERNAME` / `PASSWORD` in your environment or a local ignored `.env` file for the encapsulation example.
+- **Q: In what order do I run these?** A: Follow the exercise folders from `ex_01` to `ex_21`. Finish with `test_180.py` and `test_181.py`. Some numbers are absent or reused in separate OOP topic folders, so follow the folder order first and filenames second. The package exercise also uses supporting files without numeric prefixes.
+- **What should I install?** Use Python 3.12 for the local labs. Most files use the standard library. For the remaining examples, create a virtual environment and run `python -m pip install python-dotenv requests pandas pytest`. Use only dummy credentials. Some original labs print environment values.
 - **Q: What's the single most common beginner error here?** A: `TypeError: can only concatenate str (not "int") to str` — Lab013 triggers it deliberately and Lab015 fixes it with `str()`. The same class of bug shows up later as `int(input(...))` in Lab022.
 
 **Learning path:**
@@ -1543,10 +1555,12 @@ flowchart TD
     S5 --> S6["built-in + custom exceptions<br/>try / except / else / finally<br/>ExceptionGroup"]
     S6 --> S7["ex_18 modules<br/>os + environment"]
     S7 --> T["ex_19 — Packages<br/>local imports + __init__.py"]
-    T --> D["Ready for Chapters 07-10<br/>RAG scripts, Flask apps, MCP servers"]
+    T --> U["ex_20 — Collections and files<br/>Counter, text files, CSV and pandas"]
+    U --> V["ex_21 — pytest<br/>assertions, markers and test selection"]
+    V --> D["Apply it in Chapters 07-10<br/>RAG scripts, Flask apps, MCP servers"]
 ```
 
-**The lab that teaches the most in four lines** — `ex_03_Literals/Lab023_Strings.py`:
+**Try the commented input example** in `ex_03_Literals/Lab023_Strings.py`.
 
 ```python
 value = input("Enter the value")
