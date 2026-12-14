@@ -1,0 +1,72 @@
+/* Interactive teaching workbooks */
+main p,main h3,main dd,main dt,main label,main summary,.stops button{overflow-wrap:anywhere}
+p,dd{line-height:1.65}
+.jump,.stops,.step-foot button,.rubric,.step-foot label{display:flex;align-items:center}
+.jump{flex-wrap:wrap;gap:7px;margin-top:20px}
+.jump button,.step-foot button{font-size:14px;color:#5735b7;font-weight:660;gap:6px}
+.jump button{padding:6px 10px;border-radius:8px;background:#f6f3fe}
+.jump button:hover,.step-foot button:hover{background:#ebe4fd}
+.open-book{margin:22px 0 8px}
+.fold{margin-top:10px;border-radius:11px;border:1px solid #e1e3ef;background:#fff;overflow:hidden}
+.fold summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:660;font-size:16px;line-height:1.4;padding:15px 18px;gap:14px}
+.fold summary::after{content:"+";color:var(--violet);font:600 21px/1 var(--mono)}
+.fold[open] summary::after{content:"−"}
+.fold summary::-webkit-details-marker{display:none}
+.fold[open] summary,.fold summary:hover{color:#5734bb;background:#f8f6ff}
+.fold summary:focus-visible{outline-offset:-4px}
+.fold>div{padding:16px 18px;color:var(--body)}
+.fold ol{padding-left:21px;margin:0}
+.fold li+li,.path div+div{margin-top:11px}
+.gloss-list{max-height:55vh;overflow:auto}
+.gloss-list a{font-weight:700}
+.gloss-list .terms{margin-bottom:25px}
+.goal{align-items:flex-start;gap:14px;margin-top:21px;padding:17px 21px;border-radius:13px;background:#f5f3ff}
+.goal b,.step-foot button{color:#5735b7}
+.goal p{margin-top:3px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0 0}
+.terms>div{background:#f7fafc;border-left:3px solid #8ab0e5;border-radius:2px 10px 10px 2px;padding:15px 19px}
+.terms>div:nth-child(even){background:#fffaf0;border-color:#eec153}
+.terms dt{font-weight:750;letter-spacing:-.3px;margin-bottom:3px}
+.terms dd{font-size:15px;color:var(--body);margin:0}
+.tile small{display:block;margin-top:10px;color:#63598b;font-size:13px}
+.walk,.challenge,.diagnose{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule)}
+.walk>h3,.challenge h3{margin:20px 0 8px}
+.stops{align-items:stretch;gap:9px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:19px}
+.stops button{font-size:14px;text-align:left;font-weight:650;line-height:1.4;background:#fbfbff;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.stops span{font:660 14px var(--mono);color:var(--violet);display:block;margin-bottom:5px}
+.stops button[data-done=true]{background:#ecfbf4;border-color:#c5ecd9}
+.stops button[data-done=true] span::after{content:" ✓";color:#137046}
+.stops button:hover{border-color:var(--violet)}
+.stage{margin-top:30px}
+.stage+.stage{padding-top:26px;border-top:1px dashed #d9d6e8}
+.stage h3{font-size:clamp(19px,2.1vw,24px);line-height:1.3}
+.step-no{background:#eee9ff;color:#603bbc;font:680 15px var(--mono);border-radius:12px;padding:10px 11px;flex-shrink:0}
+.stage>p,.diagnose>p,.challenge>p{margin:13px 0 16px;white-space:pre-line}
+.stage .paper{margin:14px 0 0;border-radius:13px}
+.stage .paper .bar{padding:9px 16px}
+.stage .bar strong{font-size:14px}
+.stage .result{border-color:#c9ebd9;background:#f6fdf8}
+.stage .result summary{color:#146348;background:#edfaf2}
+.stage .result p,.challenge .fold p,.diagnose .fold p{white-space:pre-line}
+.step-foot{flex-wrap:wrap;gap:8px;margin:13px 4px}
+.step-foot label,.rubric{cursor:pointer;gap:9px;line-height:1.5}
+.step-foot label{font-size:14px;font-weight:600}
+input[type="checkbox"]{accent-color:#6441ca;width:18px;height:18px;flex-shrink:0;margin:0;cursor:pointer}
+.challenge .eyebrow{color:#6941ba;margin-bottom:9px}
+.draft{display:block;margin:14px 0 7px;font-weight:680}
+.challenge textarea,.stage textarea{width:100%;min-height:100px;resize:vertical;line-height:1.58}
+.rubric{align-items:flex-start;margin:12px 0}
+.rubric input{margin-top:3px}
+#rating{font-weight:650;color:#206a4a}
+@media(max-width:1100px){.stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){
+ .terms{grid-template-columns:1fr}
+ .goal{padding:15px;gap:8px}.goal svg{width:29px}
+ .jump{gap:6px}.jump button{font-size:13px;padding:6px 8px}
+ .stops button,.step-foot label,.step-foot button{font-size:13px}
+ .fold summary,.fold>div{padding:13px 14px}
+ .stage .paper .bar{padding:8px;gap:5px}
+ .stage .bar strong{font-size:13px}
+ .walk>.row{flex-wrap:wrap}.stage h3{letter-spacing:-.45px}
+ .stage pre{font-size:13px;padding:15px}
+}

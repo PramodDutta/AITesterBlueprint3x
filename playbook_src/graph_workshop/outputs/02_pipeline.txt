@@ -1,0 +1,3 @@
+{'setup': {'browser': 'chromium'}}
+{'execute': {'status': 'passed'}}
+{'teardown': {'cleaned_up': True}}

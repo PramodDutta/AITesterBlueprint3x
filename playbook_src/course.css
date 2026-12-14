@@ -172,19 +172,3 @@ body:has(dialog[open]){overflow:hidden}
   .sim{padding:14px}
   footer .btn{font-size:13px;padding:9px 11px}
 }
-@media print{
-  @page{size:A4;margin:14mm}
-  header,aside,main,dialog[open],.skip,#shade{display:none!important}
-  #printed{display:block!important}
-  body{font-size:10.5pt;line-height:1.4;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  article+article{break-before:page}
-  h1{font-size:27pt;margin:5mm 0;max-width:none}
-  h2{font-size:16pt;margin:4mm 0 2mm}
-  p{margin:1.3mm 0}
-  .flow{padding:5mm 6%}
-  .node{font-size:16pt}
-  pre{font-size:8.5pt;line-height:1.4;padding:3mm;background:#f2f1f9;color:#22243a;border-radius:6px}
-  article .note{font-size:10pt}
-  article ol{margin:0;padding-left:6mm}
-  article a{font-size:10pt;display:inline-flex;align-items:center;gap:3px}article a .ico{width:12px;height:12px}
-}

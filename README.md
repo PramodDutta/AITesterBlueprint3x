@@ -9,11 +9,13 @@ Each chapter pairs concept material with a hands-on project, a prompt template, 
 
 ## Interactive course book
 
-[Download the AI Tester Blueprint 3.x course book](AI-Tester-Blueprint-3x.html) for all 18 chapters and the Job Tracker AI project. On GitHub, choose **Download raw file** and open the saved HTML in a browser. Step through the diagrams, answer the chapter checks and export your notes. Chapter 11 opens the full Python playbook inside the same file.
+[Download the complete AI Tester Blueprint 3.x tutorial](AI-Tester-Blueprint-3x.html). On GitHub, choose **Download raw file** and open the saved HTML in a browser. The file covers all 18 chapters and the Job Tracker AI project, including the full Python and LangGraph workshops.
 
-The lessons and diagrams work offline. Running Python in the browser downloads Pyodide on demand. Use the included ZIP with local Python for offline practice. Links to the full project sources open GitHub.
+Trace a hand-drawn diagram, predict the result of each lab step, then compare your evidence with the worked example. Each lesson includes troubleshooting, a quiz, an independent challenge and a teaching prompt. Start with the 45-minute class plan on the home page. Finish by deciding whether to release a product using the final project’s test evidence.
 
-[Course PDF](AI-Tester-Blueprint-3x.pdf) · [Python playbook and lesson handouts](chapter_11_Python_Learning/playbook/) · [Python workbook PDF](chapter_11_Python_Learning/playbook/Python-for-Testers.pdf) · [Python lab ZIP](chapter_11_Python_Learning/playbook/Python-11-Code.zip)
+[80-page teaching guide](AI-Tester-Blueprint-3x.pdf) · [19 worksheets, examples and answer keys](Blueprint-labs.zip) · [Python playbook and handouts](chapter_11_Python_Learning/playbook/) · [Python workbook PDF](chapter_11_Python_Learning/playbook/Python-for-Testers.pdf) · [Python lab ZIP](chapter_11_Python_Learning/playbook/Python-11-Code.zip) · [LangGraph workshop](playbook_src/graph_workshop/workshop.html)
+
+Lessons, diagrams, quizzes and downloads work offline. The optional Python browser runner loads Pyodide on demand. For local practice, extract the code ZIPs and follow their setup instructions. Links open the full projects on GitHub.
 
 ### Live
 

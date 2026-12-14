@@ -1,0 +1,3 @@
+passed -> Log a pass
+failed -> Draft a bug report
+flaky -> Set aside for review

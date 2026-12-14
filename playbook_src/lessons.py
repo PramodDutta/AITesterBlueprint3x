@@ -16,7 +16,7 @@ lesson(
     "A large language model (LLM) uses preceding text to predict the next token. Ask for a “test” and it could describe a school exam. Add “checkout” and “empty cart” to give the model a specific job.",
     [
         ("split", "Tokens", "Split the text", "A token may be a whole word, part of a word or punctuation. The words here are a classroom simplification."),
-        ("join", "Attention", "Use context", "Self-attention lets each token draw on relevant earlier tokens. In “test checkout”, checkout changes the likely meaning of test."),
+        ("join", "Attention", "Use context", "When predicting what follows “test checkout”, a causal model can use both words. The toy heatmap lets every position see the whole sentence."),
         ("ai", "Prediction", "Choose a token", "The model scores possible next tokens. After one is chosen, the model repeats the process with the longer text."),
     ],
     "Two versions of one request",
@@ -51,7 +51,7 @@ lesson(
     [
         ("file", "Ticket", "Read the issue", "Define the goal and confirm the connection. Collect the summary, description and acceptance criteria for one ticket."),
         ("ai", "Draft", "Separate facts", "Ask for structured JSON. Give every field a meaning, including an explicit value for missing dates and owners."),
-        ("note", "Plan", "Render sections", "A fixed renderer turns validated fields into a Markdown plan with 13 sections. Review scope, risks and exit criteria."),
+        ("note", "Plan", "Render sections", "A fixed renderer turns normalized fields into a Markdown plan with 13 sections. Review scope, risks and exit criteria."),
     ],
     "Classroom ticket and plan excerpt",
     "Ticket   Show the discounted cart total.\nRule     The displayed total must equal the API total.\n\nScope    Compare the cart and API after a discount.\nExit     All agreed cart examples match the API.\nOwner    TBD\nDate     TBD",
@@ -87,29 +87,29 @@ lesson(
         ("join", "Compare", "Pair the tests", "Put both statuses on one row for each test. A test missing from a report needs its own label."),
         ("search", "Review", "Pick a follow-up", "Opposite results suggest a candidate for investigation. Repeated failures deserve a reproducible bug report and evidence."),
     ],
-    "Small comparison from two sample runs",
-    "Test           Build A     Build B\nlogin          passed      passed\napplyCoupon    failed      passed\ncartTotal      failed      failed",
-    "Which case offers the strongest sign of an intermittent failure?",
-    ["applyCoupon", "login", "cartTotal"],
-    "Only applyCoupon changed outcome. Confirm the environment and rerun under controlled conditions before concluding it is flaky.",
+    "Sample reports · Keep each attempt",
+    "Test           Build A     Build B\nAdd item       passed      passed\nCoupon         passed      failed → passed\nPayment        passed      failed → failed\nGuest          passed      skipped",
+    "Which test recovered on retry in Build B?",
+    ["Coupon", "Payment", "Guest"],
+    "The coupon check timed out and passed on retry. Preserve both attempts. Payment failed twice and the guest case never ran in B.",
     "Sketch two file inputs and one output. Trace a single test through the analyzer prompt. For the API contract exercise, compare a numeric field with the required string type. Check the schema directly before accepting the model’s diagnosis.",
-    {"First flow": "Project/AI3X_001_HelloWorld.json", "Analyzer": "Project/AI3X_002_Flaky_Test_AIAgent.json", "Analyzer prompts": "flaky_test_analyzer_ai_Agent/PROMPTS.md", "React UI": "flaky_test_analyzer_ai_Agent/ui/README.md", "Bug triage": "Project/AI3X_003_Bug_Triage_AI_Agent.json", "Contract validator": "Project/AI3X_004_API_Contract_Validator.md", "Compare tools": "LangFlow vs LangGraph vs LangSmith.md"},
+    {"First flow": "Project/AI3X_001_HelloWorld.json", "Analyzer": "Project/AI3X_002_Flaky_Test_AIAgent.json", "Sample reports": "flaky_test_analyzer_ai_Agent/ui/samples/", "Analyzer prompts": "flaky_test_analyzer_ai_Agent/PROMPTS.md", "React UI": "flaky_test_analyzer_ai_Agent/ui/README.md", "Bug triage": "Project/AI3X_003_Bug_Triage_AI_Agent.json", "Contract validator": "Project/AI3X_004_API_Contract_Validator.md", "Compare tools": "LangFlow vs LangGraph vs LangSmith.md"},
 )
 
 lesson(
     "Content creation", "Teach one finding in several formats",
     "A test report already contains the material for a useful lesson. Start with one observation, explain what you inspected and offer a small action students can try. The course calls this Hook, Story, Offer.",
     [
-        ("bulb", "Hook", "Ask a question", "Start with a concrete puzzle. Why did the same coupon test fail in one build and pass in another?"),
+        ("bulb", "Hook", "Ask a question", "Start with a concrete puzzle. How did the same coupon test time out and still finish green in one build?"),
         ("search", "Story", "Show evidence", "Place the two report rows side by side. Name the uncertainty and the next check you would perform."),
         ("gift", "Offer", "Give a next step", "Invite the reader to try the comparison on their own last two runs. A carousel can show each row on a separate slide."),
     ],
     "A short post from Chapter 05",
-    "Our coupon check went red, then green. Was it flaky?\n\nI matched the test names across two reports. Only the coupon\ncheck changed. Next I’ll compare the build and browser versions.\n\nTry pairing one test from your last two runs. What changed?",
+    "Our coupon check went red, then green. Was it flaky?\n\nIn Build B the banner timed out, then the coupon check passed.\nPayment failed twice. Next I’ll compare the two coupon traces.\n\nTry pairing one test from your last two runs. What changed?",
     "Which headline preserves the evidence?",
-    ["One coupon test changed status between two runs", "A flaky test caused all our failures", "We cut failures by 80%"],
-    "The reports show a status change. Neither a root cause nor a percentage improvement was measured.",
-    "Write the hook as a video opening. Turn the same evidence into a three-slide carousel and a short post. Read them side by side and circle any claim that gained a number or a cause during rewriting.",
+    ["One coupon test recovered on retry", "A flaky test caused all our failures", "We cut failures by 80%"],
+    "The reports show a recovery. A cause or percentage improvement would require more evidence.",
+    "Write the hook as a video opening. Sketch the story in three frames, expand it to a 7–9 slide carousel and write a short post. Read them side by side and circle any claim that gained a number or a cause during rewriting.",
     {"Planning sheet": "00_Hook_Story_Offer_Planning.md", "YouTube": "01_YouTube_Video_Template.md", "Reel": "02_Instagram_Reel_Template.md", "Instagram": "03_Instagram_Post_Template.md", "Carousel": "04_Instagram_Carousel_Template.md", "Medium": "05_Medium_Article_Template.md", "Blog": "06_Blog_Post_Template.md", "LinkedIn": "07_LinkedIn_Post_Template.md"},
 )
 

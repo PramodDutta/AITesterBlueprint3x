@@ -8,6 +8,13 @@ from urllib.parse import quote
 
 sys.dont_write_bytecode = True
 from lessons import lessons, notes
+from reference import case, terms
+from lab_pack import pack
+from teach_01_06 import tutorials as early
+from teach_07_13 import tutorials as middle
+from teach_14_19 import tutorials as final
+
+tutorials = {**early, **middle, **final}
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -15,6 +22,8 @@ PYTHON = ROOT / "chapter_11_Python_Learning"
 ASSETS = PYTHON / "playbook_src"
 GITHUB = "https://github.com/PramodDutta/AITesterBlueprint3x/"
 OUTPUT = ROOT / "AI-Tester-Blueprint-3x.html"
+LAB_ZIP = ROOT / "Blueprint-labs.zip"
+WORKSHOP = HERE / "graph_workshop" / "workshop.html"
 
 
 def source_index():
@@ -27,6 +36,8 @@ def source_index():
 
 def prepare_lessons():
     files = source_index()
+    if set(tutorials) != set(terms) or set(terms) != set(range(1, 20)):
+        raise ValueError("Every chapter needs a tutorial and definitions")
     folders = sorted({p.split("/")[0] for p in files if p.startswith("chapter_")})
     folders = folders[:18] + ["Project_Job_TRACKERAI"]
 
@@ -47,10 +58,19 @@ def prepare_lessons():
             raise ValueError(folder)
         if len(item["steps"]) != 3 or len(set(item["choices"])) != 3:
             raise ValueError(item["title"])
+        lab = tutorials[n]
+        if len(lab["steps"]) != 4 or len(lab["trouble"]) != 3:
+            raise ValueError(n)
+        for fields in lab["steps"]:
+            if len(fields) != 4 or not all(v.strip() for v in fields):
+                raise ValueError((n, fields))
+        for key in ("outcome", "setup", "why", "challenge", "solution", "teacher"):
+            if not lab[key].strip():
+                raise ValueError((n,key))
         order = (n * 7 + n // 3) % 3
         choices = item["choices"]
         result.append(dict(
-            item, id=n, folder=link(folder),
+            item, id=n, folder=link(folder), lab=lab, terms=terms[n],
             links={k: link(folder + v) for k, v in item["links"].items()},
             notes=[(k, v, link("learnings/" + filename))
                    for k, v, filename in notes.get(n, [])],
@@ -76,6 +96,11 @@ def fonts():
 def build():
     book = PYTHON / "playbook/index.html"
     content = prepare_lessons()
+    if not book.exists():
+        raise FileNotFoundError("Build the Python playbook first")
+    subprocess.run([sys.executable, "-B", str(WORKSHOP.with_name("build.py"))],
+                   check=True, cwd=WORKSHOP.parent)
+    LAB_ZIP.write_bytes(pack(content))
     art = (ASSETS / "art.js").read_text(encoding="utf-8")
     drawings, marker, _ = art.partition("const palette =")
     if not marker or "const plane =" not in drawings:
@@ -83,11 +108,16 @@ def build():
     page = (HERE / "course.html").read_text(encoding="utf-8")
     for key, value in {
         "FONTS": "\n".join(fonts()),
-        "CSS": (HERE / "course.css").read_text(encoding="utf-8"),
+        "CSS": "\n".join((HERE / filename).read_text(encoding="utf-8")
+                         for filename in ("course.css", "tutorial.css", "print.css")),
         "ART": drawings,
         "LESSONS": json.dumps(content, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
-        "PYTHON": encoded(book) if book.is_file() else "",
-        "APP": (HERE / "course.js").read_text(encoding="utf-8"),
+        "PYTHON": encoded(book),
+        "GRAPH": encoded(WORKSHOP),
+        "LABS": encoded(LAB_ZIP),
+        "CASE": json.dumps(case, ensure_ascii=False).replace("<", "\\u003c"),
+        "APP": "\n".join((HERE / filename).read_text(encoding="utf-8")
+                         for filename in ("tutorial.js", "print.js", "course.js")),
     }.items():
         if page.count("/*" + key + "*/") != 1:
             raise ValueError(key)
